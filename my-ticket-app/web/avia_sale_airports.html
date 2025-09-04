@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Аэропорты</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        /* Стили для тела страницы */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Шапка (навигационное меню) */
+        .navbar {
+            width: 100%;
+            background-color: #001f3f;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .navbar img {
+            width: 130px;
+            height: auto;
+            margin-right: 0;
+        }
+
+        .navbar a {
+            color: white;
+            margin: 0 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 46px;
+            margin-left: 400px;
+        }
+
+        /* Эффект наведения на ссылки в шапке */
+        .navbar a:hover {
+            color: #6C757D;
+        }
+
+        /* Стили для содержимого страницы */
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 150px; /* Отступ сверху, чтобы контент не перекрывался с шапкой */
+        }
+
+        /* Стили для карты */
+        #map {
+            height: 600px;
+            width: 80%;
+            margin-top: 20px;
+            border: 2px solid #d3d3d3;
+        }
+
+        /* Стили для нижнего колонтитула */
+        footer {
+            font-size: 16px;
+            background-color: #001f3f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
+
+        /* Стили для верхней секции footer */
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Отступ между секциями footer */
+        .footer-section {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .footer-bottom {
+            margin-top: 10px;
+            border-top: 1px solid white;
+            padding-top: 10px;
+            text-align: center;
+        }
+
+        .footer-section {
+            margin-bottom: 10px;
+        }
+
+        .footer-copyright {
+            margin-top: 10px;
+            border-top: 1px solid white;
+            padding-top: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- Шапка -->
+    <nav class="navbar">
+        <img src="лого.png" alt="Логотип" />
+        <a href="avia_sale.html">Главная</a>
+        <a href="cities.html">Города</a>
+        <a href="help.html">Помощь</a>
+        <a href="avia_sale_airports.html">Аэропорты</a>
+    </nav>
+
+    <!-- Содержимое страницы -->
+    <div class="content">
+        <h2>Карта Аэропортов</h2>
+        <div id="map"></div>
+    </div>
+
+    <!-- Нижний колонтитул -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-section">
+                <h3>Контактная информация</h3>
+                <p>Адрес: ул. Пример, д. 123, Москва, Россия</p>
+                <p>Телефон: +7 (123) 456-7890</p>
+                <p>Email: info@example.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Следите за нами</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <div class="footer-section">
+                <h3>Подписка</h3>
+                <form>
+                    <input type="email" placeholder="Ваш email">
+                    <button type="submit">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 АвиаТек. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        const airports = {
+            SVO: { lat: 55.972641, lng: 37.414589, name: "Шереметьево" },
+            LED: { lat: 59.800059, lng: 30.262501, name: "Пулково" },
+            DME: { lat: 55.410307, lng: 37.902451, name: "Домодедово" },
+            OVB: { lat: 55.012622, lng: 82.650656, name: "Новосибирск Толмачево" },
+            SVX: { lat: 56.745345, lng: 60.802641, name: "Кольцово" },
+            KZN: { lat: 55.606186, lng: 49.278759, name: "Казань" }
+        };
+
+        // Преобразование объектов аэропортов в массив
+        const mappedAirports = Object.keys(airports).map(key => ({
+            code: key,
+            ...airports[key]
+        }));
+
+        function initMap() {
+            const map = L.map('map').setView([55.751244, 37.618423], 5); // Центр карты (Москва)
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            mappedAirports.forEach(airport => {
+                L.marker([airport.lat, airport.lng]).addTo(map)
+                    .bindPopup(`<b>${airport.name}</b><br>Код: ${airport.code}`);
+            });
+        }
+
+        window.onload = initMap;
+    </script>
+</body>
+
+</html>

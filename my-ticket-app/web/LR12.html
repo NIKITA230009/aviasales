@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Покупка билетов</title>
+    <style>
+   /* Стили страницы */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Стили панели меню */
+        nav {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* Стили ссылок */
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* Стили для кнопок */
+        button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        /* Стили для кнопок с фоновыми изображениями */
+        .btn-img {
+            background-image: url('button-image.png');
+            background-size: cover;
+            text-indent: -9999px; /* Скрываем текст кнопки */
+            width: 150px;
+            height: 50px;
+        }
+
+        /* Стили для трансформации кнопок */
+        .btn-transform {
+            transition: transform 0.3s;
+        }
+
+        /* Стили для тестирования */
+        .quiz-container {
+            background-color: #fff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .question {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Панель меню -->
+    <nav>
+        <a href="#">Главная</a>
+        <a href="#">Билеты</a>
+        <a href="#">О нас</a>
+        <a href="#">Контакты</a>
+    </nav>
+
+    <!-- Тест -->
+    <div class="quiz-container">
+        <h2>Тест по достопримечательностям Европы</h2>
+        <div class="question">
+            <p>1. Какая достопримечательность расположена в Париже?</p>
+            <input type="text" name="q1">
+        </div>
+        <div class="question">
+            <p>2. В каком городе находится колизей?</p>
+            <input type="text" name="q2">
+        </div>
+        <div class="question">
+            <p>3. Как называется столица Италии?</p>
+            <input type="text" name="q3">
+        </div>
+        <div class="question">
+            <p>4. Где расположен Биг-Бен?</p>
+            <input type="text" name="q4">
+        </div>
+        <div class="question">
+            <p>5. Какая достопримечательность находится в Ватикане?</p>
+            <input type="text" name="q5">
+        </div>
+        <div class="question">
+            <p>6. В каком городе находится Нотр-Дам?</p>
+            <input type="text" name="q6">
+        </div>
+        <div class="question">
+            <p>7. Где находится Пражский град?</p>
+            <input type="text" name="q7">
+        </div>
+        <div class="question">
+            <p>8. Как называется главная площадь Москвы?</p>
+            <input type="text" name="q8">
+        </div>
+        <div class="question">
+            <p>9. В каком городе находится Эрмитаж?</p>
+            <input type="text" name="q9">
+        </div>
+        <div class="question">
+            <p>10. Как называется замок, расположенный в Неаполе?</p>
+            <input type="text" name="q10">
+        </div>
+        <button onclick="showTestResult()">Показать результат</button>
+        <button onclick="resetResult()">Сбросить результат</button>
+    </div>
+
+    <script>
+        function showTestResult() {
+            var correctAnswers = ['эйфелева башня', 'рим', 'рим', 'лондон', 'собор святого петра', 'париж', 'прага', 'красная площадь', 'санкт-петербург', 'замок маскано'];
+            var userAnswers = [];
+
+            for (var i = 1; i <= 10; i++) {
+                var answer = document.querySelector('input[name="q' + i + '"]').value.toLowerCase().trim();
+                userAnswers.push(answer);
+            }
+
+            var correctCount = 0;
+            for (var j = 0; j < correctAnswers.length; j++) {
+                if (userAnswers[j] === correctAnswers[j]) {
+                    correctCount++;
+                }
+            }
+
+            alert('Вы ответили правильно на ' + correctCount + ' вопросов из 10.');
+        }
+
+        function resetResult() {
+            var inputs = document.querySelectorAll('.quiz-container input');
+            inputs.forEach(function(input) {
+                input.value = '';
+            });
+        }
+    </script>
+</body>
+</html>

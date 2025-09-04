@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Граниыцы</title>
+  <style>
+    p.brd_special{
+      border-style: ridge; /* выпуклая рамка */
+      border-width: 7px;
+      margin: 30px; /* внешние поля */
+      padding: 50px; /* внутренние поля */
+      border-color: cornsilk;
+      background-color: lightgreen;
+      text-align: justify;
+      font-family:"Academy Engraved LET";
+      font-size: x-large
+    }
+    p.brd_dotted{border-style: dotted}
+    p.brd_dashed{border-style: dashed}
+    p.brd_solid{border-style: solid}
+    p.brd_double{border-style: double}
+    p.brd_groove{border-style: groove; border-width: 10px}
+    p.brd_ridge{border-style: ridge; border-width: 10px}
+    p.brd_inset{border-style: inset; border-width: 10px}
+    p.brd_outset{border-style: outset; border-width: 10px}
+  </style>
+</head>
+<body>
+
+<p class="brd_dashed">Штрих</p>
+<p class="brd_solid">Сплошная</p><p class="brd_dotted">Пунктир</p>
+<p class="brd_groove" style="border-width: 15px">Вдавленная линия</p>
+<p class="brd_ridge" style="border-width: 5px; border-color: creamwhite">Выпуклая линия</p>
+<p class="brd_double" style="border-width: 10px">Двойная линия</p>
+<p class="brd_inset" style="border-width: 10px; border-color: pink">Вдавленный блок внутри границ</p>
+<p class="brd_special">Кто не видовал Резвушки? Все спасуют перед ней...</p>
+<p class="brd_outset">Выпуклый блок внутри границ</p>
+<p style="border-radius: 10px; background-color: red; padding: 10px">Закругленная граница</p>
+<p style="border-radius: 10px 7px 15px 30px; background-color: lightblue; padding: 7px">Углы разного радиуса</p>
+<p style="border-top-left-radius: 100px 200px; background-color: #f3d4fc">Горизонтальный и вертикальный радиус</p>
+/*Стиль границы таблицы*/
+<table style="border-width: 3px; border-style: solid; border-color: #BEAE00; background-color: yellow; padding: 2px">
+  <tr>
+    /*Стиль заголовка*/
+    <th style="border-width: 2px; border-style: solid; border-color: green; background-color: #FFF5E6">Hello world</th>
+    <th style="border-width: 2px; border-style: solid; border-color: red; background-color: #FFF5E6">Привет мир</th>
+    <th style="border-width: 2px; border-style: solid; border-color: blue; background-color: #FFF5E6">Bonjour le monde</th>
+  </tr>
+  <tr>
+    /*Стиль ячеек*/
+    <td colspan="2" rowspan="2" style="border-width: 1px; border-style: solid;
+    border-color: red; background-color: blue">Красная каланча</td>
+    <td colspan="2" rowspan="2" style="border-width: 1px; border-style: solid;
+    border-color: grey; background-color: violet">Два на два белый</td>
+  </tr>
+</table>
+</body>
+</html>

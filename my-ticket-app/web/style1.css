@@ -1,0 +1,91 @@
+h1 {
+  text-align: center; color: black;
+}
+h2 {
+  text-align: end; color: yellow;
+}
+body {
+  font-family: "Chalk board", serif;
+  font-size: small;
+}
+.FloatBox {
+  float: left; /*обтекаемая область, выровненная по левому краю*/
+  width: 200px;
+  background-color: red;
+  border-width: 2px;
+  border-style: solid;
+  border-color: black;
+  padding: 10px;
+  margin: 5px;
+  font-weight: bold;
+  color: red;
+}
+div.FloatBox h1 {
+  line-height: 15pt;
+  margin-bottom: 5px;
+}
+  body {font-family: "Arial Hebrew", serif; margin: 0;}
+  .Header {
+    position:fixed;
+    top: 0;
+    width: 100%;;
+    background: #fee2bf;
+    margin: 0;
+  }
+  .Header h1 {margin: 0; font-size: xx-large;}
+  .Header p {margin: 5px 0;}
+  /*Ширина левой панели = left + width + 2*padding + 2*border-width= 10+100+20+4 = 134*/
+  .LeftPanel {
+    margin-top: 70px;
+    position: fixed;
+    min-height: 100%;
+    left: 10px;
+    width: 100px;
+    border-style: solid;
+    border-color: red;
+    border-width: 2px;
+    padding: 10px;
+  }
+  .MiddlePanel {
+    margin-top: 70px;
+    position: fixed;
+    min-height: 100%;
+    margin-left: 130px;
+    margin-right: 302px;
+    border-style: solid;
+    border-color: green;
+    border-width: 2px;
+    padding: 10px;
+  }
+  .RightPanel {
+    margin-top: 70px;
+    position: fixed;
+    min-height: 100%;
+    right: 17px; /* устанавливаем равным margin для header*/
+    width: 258px;
+    border-style: solid;
+    border-color: red;
+    border-width: 2px;
+    padding: 10px;
+  }
+  .BodyContainer {
+    position: absolute;
+    max-width: 1000px;
+    min-width: 100px;
+  }
+  div.ImageContainer {
+    position: relative;
+    width: 300px;
+  }
+  .ImageText {
+    position: absolute;
+    top: 310px;
+    left: 10px;
+    font-size: x-large;
+    font-weight: bold;
+    text-align: center;
+    color: black;
+  }
+  .Image {
+    height: 250px;
+  }

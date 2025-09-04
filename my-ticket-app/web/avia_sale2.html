@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты поиска</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato&display=swap">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 600px;
+            padding: 20px;
+            background-color: #001f3f;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6C757D;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5A6268;
+        }
+
+        a {
+            display: block;
+            margin-top: 10px;
+            color: #6C757D;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Результаты поиска</h1>
+        <div id="results"></div>
+        <button id="buyTicketButton">Купить билет</button>
+        <a href="avia_sale.html">Вернуться на главную</a>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function getQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                from: params.get('from'),
+                to: params.get('to'),
+                price: params.get('price'),
+                departDate: params.get('departDate'),
+                returnDate: params.get('returnDate')
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = getQueryParams();
+            if (params.from && params.to && params.price) {
+                const resultsDiv = document.getElementById('results');
+                resultsDiv.innerHTML = `
+                    <p>Откуда: ${params.from}</p>
+                    <p>Куда: ${params.to}</p>
+                    <p>Дата отправления: ${params.departDate}</p>
+                    <p>Дата возвращения: ${params.returnDate ? params.returnDate : 'Не указана'}</p>
+                    <p>Цена билета: ${params.price} рублей</p>
+                `;
+            } else {
+                alert('Недостаточно данных для отображения результатов.');
+            }
+
+            document.getElementById('buyTicketButton').addEventListener('click', function() {
+                buyTicket(params);
+            });
+        });
+
+        function buyTicket(params) {
+            fetch('http://localhost:4000/buy-ticket', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    from: params.from,
+                    to: params.to,
+                    departDate: params.departDate,
+                    returnDate: params.returnDate
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.text().then(text => { throw new Error(text); });
+                }
+                return response.json();
+            })
+            .then(data => {
+                alert(data.message);
+            })
+            .catch(error => {
+                console.error('Произошла ошибка:', error);
+                alert('Произошла ошибка при покупке билета: ' + error.message);
+            });
+        }
+    </script>
+</body>
+
+</html>

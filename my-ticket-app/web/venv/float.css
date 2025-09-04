@@ -1,0 +1,21 @@
+body {
+font-family: "Chalk board", serif;
+font-size: small;
+
+.FloatBox {
+float: left; /*обтекаемая область, выровненная по левому краю*/
+width: 200px;
+background-color: #1bba1b;
+border-width: 2px;
+border-style: solid;
+border-color: black;
+padding: 10px;
+margin: 5px;
+font-weight: bold;
+color: yellow;
+
+div.FloatBox h1 {
+line-height: 15pt;
+margin-bottom: 5px;
+
+}

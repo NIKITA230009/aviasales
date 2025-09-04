@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневная выручка</title>
+</head>
+<body>
+
+<h2>Калькулятор</h2>
+<input type="text" id="num1" placeholder="Введите первое число">
+<input type="text" id="num2" placeholder="Введите второе число">
+<button onclick="add()">Сложить</button>
+<button onclick="subtract()">Вычесть</button>
+<button onclick="multiply()">Умножить</button>
+<button onclick="divide()">Разделить</button>
+<button onclick="power()">Возвести во вторую степень</button>
+<p id="result"></p>
+
+
+<h2>Подсчёт дневной выручки</h2>
+<img src="https://th.bing.com/th/id/R.48a36a6416dd4fee5963b89da135be10?rik=bzIqcY1QRIrk1w&riu=http%3a%2f%2fweloveua.com%2fwp-content%2fuploads%2f2016%2f01%2fsamolety-2.jpg&ehk=BJSwzZ%2b4qxSCBl02A5tdjFob%2b%2bLP7XwAqK0KVgC1Czs%3d&risl=&pid=ImgRaw&r=0" alt="Самолет" width="200" height="150" onclick="calculateRevenue()">
+<p id="revenueResult"></p>
+
+<script>
+function add() {
+  var num1 = parseFloat(document.getElementById("num1").value);
+  var num2 = parseFloat(document.getElementById("num2").value);
+  var result = num1 + num2;
+  displayResult(result);
+  return result;
+}
+
+function subtract() {
+  var num1 = parseFloat(document.getElementById("num1").value);
+  var num2 = parseFloat(document.getElementById("num2").value);
+  var result = num1 - num2;
+  displayResult(result);
+  return result;
+}
+
+function multiply() {
+  var num1 = parseFloat(document.getElementById("num1").value);
+  var num2 = parseFloat(document.getElementById("num2").value);
+  var result = num1 * num2;
+  displayResult(result);
+  return result;
+}
+
+function divide() {
+  var num1 = parseFloat(document.getElementById("num1").value);
+  var num2 = parseFloat(document.getElementById("num2").value);
+  if (num2 === 0) {
+    var result = "На ноль делить нельзя!";
+  } else {
+    var result = num1 / num2;
+  }
+  displayResult(result);
+  return result;
+}
+
+function power() {
+  var num1 = parseFloat(document.getElementById("num1").value);
+  var result = Math.pow(num1, 2);
+  displayResult(result);
+  return result;
+}
+
+function displayResult(result) {
+  document.getElementById("result").innerText = "Результат: " + result;
+}
+
+function calculateRevenue() {
+
+  var revenue = 1000000;
+  displayRevenueResult(revenue);
+}
+
+function displayRevenueResult(revenue) {
+  document.getElementById("revenueResult").innerText = "Дневная выручка: $" + revenue;
+}
+</script>
+
+</body>
+</html>

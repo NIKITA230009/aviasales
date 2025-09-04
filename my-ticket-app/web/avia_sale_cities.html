@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Дешёвые билеты</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato&display=swap">
+    <style>
+        /* Стили для тела страницы */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Шапка (навигационное меню) */
+        .navbar {
+            width: 100%;
+            background-color: #001f3f;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .navbar img {
+            width: 130px;
+            height: auto;
+            margin-right: 0;
+        }
+
+        .navbar a {
+            color: white;
+            margin: 0 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 46px;
+            margin-left: 400px;
+        }
+
+        /* Эффект наведения на ссылки в шапке */
+        .navbar a:hover {
+            color: #6C757D;
+        }
+
+        /* Стили для содержимого страницы */
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 100px; /* Отступ сверху, чтобы контент не перекрывался с шапкой */
+             padding-top: 80px; /* Зависит от высоты вашего хедера */
+    padding-bottom: 250px; /* Зависит от высоты вашего футера */
+        margin-left: 50px;
+        }
+
+        /* Стили для блока города */
+        .city-container {
+            width: 100%;
+            margin-bottom: 60px;
+            display: flex;
+            flex-direction: row;
+        }
+/* Стили для слайд-шоу */
+.slideshow {
+    width: 500px;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid #d3d3d3;
+    transition: transform 0.3s ease-in-out; /* Плавная анимация масштабирования */
+}
+
+.slideshow:hover {
+    transform: scale(1.1); /* Увеличение на 10% при наведении курсора */
+    cursor: pointer; /* Изменение курсора при наведении */
+}
+
+/* Подсказка для покупки билета */
+.buy-tooltip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: none; /* По умолчанию скрыто */
+}
+
+.slideshow:hover .buy-tooltip {
+    display: block; /* Показывать при наведении на слайд-шоу */
+}
+
+
+        .slideshow img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 2s ease-in-out; /* Плавный переход между изображениями */
+            opacity: 0;
+        }
+
+        .slideshow img.active {
+            opacity: 1;
+        }
+
+        /* Стили для информации о городе */
+        .city-info {
+            width: 50%;
+            padding: 10px;
+        }
+
+        /* Кнопка покупки билета */
+        .buy-ticket {
+            padding: 10px 20px;
+            background-color: #6C757D;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .buy-ticket:hover {
+            background-color: #5A6268;
+        }
+
+        /* Стили для нижнего колонтитула */
+        footer {
+            font-size: 16px;
+            background-color: #001f3f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
+
+        /* Стили для контейнера с достопримечательностями */
+.landmark-container {
+    width: 50%; /* Ширина контейнера с достопримечательностями */
+    padding: 10px;
+    display: flex;
+    flex-direction: column; /* Выстраиваем достопримечательности по вертикали */
+}
+
+.landmark {
+    margin-bottom: 10px; /* Отступ между достопримечательностями */
+}
+
+.landmark img {
+    width: 100%; /* Ширина изображения */
+    height: auto; /* Высота изображения */
+    border-radius: 5px;
+}
+
+        /* Стили для верхней секции footer */
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Отступ между секциями footer */
+        .footer-section {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .footer-bottom {
+            margin-top: 10px;
+            border-top: 1px solid white;
+            padding-top: 10px;
+            text-align: center;
+        }
+
+        .footer-section {
+            margin-bottom: 10px;
+        }
+
+        .footer-copyright {
+            margin-top: 10px;
+            border-top: 1px solid white;
+            padding-top: 10px;
+        }
+
+    </style>
+
+    <script>
+        function redirectToMain() {
+            window.location.href = 'avia_sale.html'; // Переадресация на главную страницу
+        }
+
+        // Функция для смены изображений в слайд-шоу
+        function changeSlide(slideContainer) {
+            const images = slideContainer.querySelectorAll('img');
+            let currentSlide = slideContainer.dataset.currentSlide || 0;
+
+            images[currentSlide].classList.remove('active');
+            currentSlide = (parseInt(currentSlide) + 1) % images.length;
+            slideContainer.dataset.currentSlide = currentSlide;
+            images[currentSlide].classList.add('active');
+        }
+        // Добавляем обработчик события клика на каждое слайд-шоу
+document.addEventListener('DOMContentLoaded', function() {
+    const slideShows = document.querySelectorAll('.slideshow');
+    slideShows.forEach(slideshow => {
+        slideshow.addEventListener('click', redirectToMain);
+    });
+});
+
+        // Инициализация слайд-шоу для каждого города
+        document.addEventListener('DOMContentLoaded', function() {
+            const slideContainers = document.querySelectorAll('.slideshow');
+            slideContainers.forEach(slideContainer => {
+                slideContainer.dataset.currentSlide = 0;
+                slideContainer.querySelector('img').classList.add('active');
+
+                // Меняем слайд каждые 10 секунд
+                setInterval(() => changeSlide(slideContainer), 5000);
+            });
+        });
+    </script>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <nav class="navbar">
+        <img src="лого.png" alt="Логотип" />
+        <a href="avia_sale.html">Главная</a>
+        <a href="avia_sale_cities.html">Города</a>
+        <a href="help.html">Помощь</a>
+        <a href="avia_sale_airports.html">Аэропорты</a>
+    </nav>
+
+    <!-- Содержимое страницы -->
+    <div class="content">
+        <!-- Москва -->
+        <div class="city-container">
+            <div class="slideshow">
+                <img src="moscow1.jpg" alt="Москва" class="active">
+                <img src="moscow2.jpg" alt="Москва">
+                <img src="moscow3.jpg" alt="Москва">
+                  <div class="buy-tooltip">Купить билет</div>
+            </div>
+            <div class="city-info">
+                <h2>Москва</h2>
+                <p>Москва — столица России и крупнейший город страны.</p>
+
+            </div>
+        </div>
+
+        <!-- Санкт-Петербург -->
+        <div class="city-container">
+            <div class="slideshow">
+                <img src="spb1.jpg" alt="Санкт-Петербург" class="active">
+                <img src="spb2.jpg" alt="Санкт-Петербург">
+                <img src="spb3.jpg" alt="Санкт-Петербург">
+                  <div class="buy-tooltip">Купить билет</div>
+            </div>
+            <div class="city-info">
+                <h2>Санкт-Петербург</h2>
+                <p>Санкт-Петербург — культурная столица России, известная своими историческими зданиями.</p>
+
+            </div>
+        </div>
+
+        <!-- Новосибирск -->
+        <div class="city-container">
+            <div class="slideshow">
+                <img src="novosibirsk1.jpg" alt="Новосибирск" class="active">
+                <img src="novosibirsk2.jpg" alt="Новосибирск">
+                <img src="novosibirsk3.jpg" alt="Новосибирск">
+                  <div class="buy-tooltip">Купить билет</div>
+            </div>
+            <div class="city-info">
+                <h2>Новосибирск</h2>
+                <p>Новосибирск — крупнейший город Сибири с богатыми культурными традициями.</p>
+
+            </div>
+        </div>
+
+        <!-- Екатеринбург -->
+        <div class="city-container">
+            <div class="slideshow">
+                <img src="yekaterinburg1.jpg" alt="Екатеринбург" class="active">
+                <img src="yekaterinburg2.jpg" alt="Екатеринбург">
+                <img src="yekaterinburg3.jpg" alt="Екатеринбург">
+                  <div class="buy-tooltip">Купить билет</div>
+            </div>
+            <div class="city-info">
+                <h2>Екатеринбург</h2>
+                <p>Екатеринбург — крупный промышленный и культурный центр.</p>
+
+            </div>
+        </div>
+
+        <!-- Казань -->
+        <div class="city-container">
+            <div class="slideshow">
+                <img src="kazan1.jpg" alt="Казань" class="active">
+                <img src="kazan2.jpg" alt="Казань">
+                <img src="kazan3.jpg" alt="Казань">
+                  <div class="buy-tooltip">Купить билет</div>
+            </div>
+            <div class="city-info">
+                <h2>Казань</h2>
+                <p>Казань — столица Татарстана, город с богатой историей и культурным наследием.</p>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Добавьте еще достопримечательности -->
+
+
+    <!-- Нижний колонтитул -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-section">
+                <h3>Контактная информация</h3>
+                <p>Адрес: ул. Пример, д. 123, Москва, Россия</p>
+                <p>Телефон: +7 (123) 456-7890</p>
+                <p>Email: info@example.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Следите за нами</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <div class="footer-section">
+                <h3>Подписка</h3>
+                <form>
+                    <input type="email" placeholder="Ваш email">
+                    <button type="submit">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 АвиаТек. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

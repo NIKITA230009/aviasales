@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Покупка билетов</title>
+    <style>
+        #airImage {
+            width: 500px;
+            transition: transform 0.5s;
+        }
+        #coordinatesBox {
+            position: absolute;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Добро пожаловать на сайт покупки билетов!</h1>
+    <p>Наведите мышь на изображение, чтобы увидеть события.</p>
+
+    <img id="airImage" src="https://th.bing.com/th/id/OIP.kJ9tYHtJLkii_54kUP4AxQEsDh?rs=1&pid=ImgDetMain" alt="Билет" usemap="#ticketMap">
+
+    <map name="ticketMap">
+        <!-- Область для облаков -->
+        <area shape="rect" coords="9, 200, 500, 120" alt="Облака" title="Облака">
+        <!-- Область для самолета -->
+       <area shape="rect" coords="10, 150, 500, 250" alt="Самолет" title="Самолет">
+    </map>
+
+    <div id="coordinatesBox"></div>
+
+    <script>
+        function showCoordinates(event) {
+            var coordinatesBox = document.getElementById('coordinatesBox');
+            coordinatesBox.innerHTML = `X: ${event.clientX}, Y: ${event.clientY}`;
+            coordinatesBox.style.top = (event.clientY + 10) + 'px'; // Устанавливаем позицию по вертикали
+            coordinatesBox.style.left = (event.clientX + 10) + 'px'; // Устанавливаем позицию по горизонтали
+            coordinatesBox.style.display = 'block';
+        }
+
+        function hideCoordinates() {
+            var coordinatesBox = document.getElementById('coordinatesBox');
+            coordinatesBox.style.display = 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var airImage = document.getElementById('airImage');
+            airImage.addEventListener('mousemove', showCoordinates);
+            airImage.addEventListener('mouseout', hideCoordinates);
+        });
+    </script>
+</body>
+</html>

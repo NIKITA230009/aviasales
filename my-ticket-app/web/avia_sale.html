@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Дешёвые билеты</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato&display=swap">
+    <style>
+        /* Стили для тела страницы */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 65vh;
+        }
+
+        /* Стили для шапки */
+        .navbar {
+            width: 100%; /* Шапка на всю ширину страницы */
+            background-color: #001f3f; /* Цвет фона */
+            color: white; /* Цвет текста */
+            text-align: center; /* Выравнивание текста по центру */
+            padding: 20px;
+            position: fixed; /* Фиксированное положение шапки вверху страницы */
+            top: 0;
+            display: flex; /* Используем флекс-контейнер */
+            /* Равные отступы между элементами */
+            z-index: 1; /* Устанавливаем z-index ниже других элементов */
+        }
+        .navbar img {
+            width: 130px; /* Ширина логотипа */
+            height: auto; /* Автоматическая высота для сохранения пропорций */
+            margin-right: 0px; /* Отступ от остальных элементов */
+        }
+
+        /* Стили для ссылок в шапке */
+        .navbar a {
+            color: white; /* Цвет текста */
+            margin: 0 25px; /* Отступы между ссылками */
+            text-decoration: none; /* Убираем подчеркивание */
+            font-weight: bold; /* Жирный шрифт */
+            font-size: 46px; /* Увеличенный размер шрифта */
+            margin-left: 400px;
+        }
+
+        /* Эффект наведения на ссылки в шапке */
+        .navbar a:hover {
+            color: #6C757D; /* Темно-серый цвет текста при наведении */
+        }
+
+        .navbar-links {
+            margin-left: 0px; /* Отступ слева для контейнера со ссылками */
+        }
+
+        /* Стили для содержимого страницы */
+        .content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative; /* Нужно для правильного позиционирования */
+            width: 100%; /* Ширина контейнера */
+            height: 100%; /* Высота контейнера */
+        }
+
+        /* Стили для изображения слева */
+        .left-image {
+            position: absolute; /* Позиционируем элемент абсолютно */
+            top: 0; /* Расположение сверху */
+            left: 0; /* Расположение слева */
+            width: 50%; /* Ширина изображения */
+            height: 122%; /* Высота изображения */
+            z-index: 0; /* Устанавливаем z-index ниже других элементов */
+        }
+
+        .left-image img {
+            width: 100%; /* Изображение растянется на всю ширину контейнера */
+            height: 100%; /* Изображение растянется на всю высоту контейнера */
+            object-fit: cover; /* Изображение будет обрезано по мере необходимости */
+        }
+
+        /* Стили для изображения справа */
+        .right-image {
+            position: absolute; /* Позиционируем элемент абсолютно */
+            top: 0; /* Расположение сверху */
+            right: 0; /* Расположение справа */
+            width: 50%; /* Ширина изображения */
+            height: 130%; /* Высота изображения */
+            z-index: 0; /* Устанавливаем z-index ниже других элементов */
+        }
+
+        .right-image img {
+            width: 100%; /* Изображение растянется на всю ширину контейнера */
+            height: 100%; /* Изображение растянется на всю высоту контейнера */
+            object-fit: cover; /* Изображение будет обрезано по мере необходимости */
+        }
+
+        /* Стили для контейнера */
+        .container {
+            width: 500px; /* Фиксированная ширина */
+            height: 46vh; /* Фиксированная высота */
+            background-color: #001f3f;
+            color: white;
+            padding: 20px;
+            margin-top: 70px; /* Отступ от шапки */
+            border-radius: 100px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            font-size: 28px;
+            z-index: 1; /* Поверх изображений */
+        }
+
+        /* Стили для форм */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        /* Стили для полей ввода и меток */
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Стили для кнопки */
+        button {
+            padding: 10px 20px;
+            background-color: #6C757D;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5A6268;
+        }
+
+        /* Стили для кнопки "Найти билет" */
+        .search-button {
+            width: 150px; /* Ширина кнопки */
+            height: 40px; /* Высота кнопки */
+            font-size: 20px; /* Размер шрифта */
+            padding: 10px 15px; /* Внутренние отступы */
+        }
+
+        /* Стили для нижнего колонтитула */
+        footer {
+            font-size: 16px;
+            background-color: #001f3f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            width: 100%; /* Растянуть на всю ширину окна */
+            position: fixed; /* Фиксированное положение внизу окна */
+            bottom: 0; /* Расположить снизу окна */
+        }
+
+        /* Стили для верхней секции footer */
+        .footer-top {
+            display: flex; /* Флекс-контейнер */
+            justify-content: space-between; /* Разделить на три равные части */
+        }
+
+        /* Отступ между секциями footer */
+        .footer-section {
+            flex: 1; /* Разделить на равные части */
+            margin-right: 10px; /* Отступ между секциями */
+        }
+
+        .footer-bottom {
+            margin-top: 10px; /* Отступ сверху */
+            border-top: 1px solid white; /* Линия разделения для визуального отделения */
+            padding-top: 10px; /* Отступ сверху */
+            text-align: center;
+        }
+
+        .footer-section {
+            margin-bottom: 10px; /* Отступ между секциями footer */
+        }
+
+        .footer-copyright {
+            margin-top: 10px; /* Отступ сверху, чтобы отделить от остальных пунктов */
+            border-top: 1px solid white; /* Линия разделения для визуального отделения */
+            padding-top: 10px; /* Отступ сверху */
+        }
+    </style>
+    <script>
+        // Функции для работы с cookie
+        function setCookie(name, value, days) {
+            const d = new Date();
+            d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + d.toUTCString();
+            document.cookie = name + "=" + value + ";" + expires + ";path=/";
+        }
+
+        function getCookie(name) {
+            const decodedCookie = decodeURIComponent(document.cookie);
+            const ca = decodedCookie.split(';');
+            const nameEQ = name + "=";
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(nameEQ) == 0) {
+                    return c.substring(nameEQ.length, c.length);
+                }
+            }
+            return "";
+        }
+
+        function deleteCookie(name) {
+            document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        }
+
+        // Цены билетов для каждой комбинации городов
+        const prices = {
+            "Москва_Санкт-Петербург": 2000,
+            "Москва_Новосибирск": 7000,
+            "Москва_Екатеринбург": 4500,
+            "Москва_Казань": 3500,
+            "Санкт-Петербург_Москва": 2000,
+            "Санкт-Петербург_Новосибирск": 7500,
+            "Санкт-Петербург_Екатеринбург": 5000,
+            "Санкт-Петербург_Казань": 4000,
+            "Новосибирск_Москва": 7000,
+            "Новосибирск_Санкт-Петербург": 7500,
+            "Новосибирск_Екатеринбург": 3000,
+            "Новосибирск_Казань": 4500,
+            "Екатеринбург_Москва": 4500,
+            "Екатеринбург_Санкт-Петербург": 5000,
+            "Екатеринбург_Новосибирск": 3000,
+            "Екатеринбург_Казань": 2500,
+            "Казань_Москва": 3500,
+            "Казань_Санкт-Петербург": 4000,
+            "Казань_Новосибирск": 4500,
+            "Казань_Екатеринбург": 2500
+        };
+
+// Обработчик отправки формы
+function handleSubmit(event) {
+    event.preventDefault(); // Предотвращаем стандартное поведение формы
+
+    // Получаем значения полей ввода
+    const fromCity = document.getElementById('from').value;
+    const toCity = document.getElementById('to').value;
+    const departDate = document.getElementById('departDate').value;
+    const returnDate = document.getElementById('returnDate').value;
+
+    // Сохраняем значения в cookie
+    setCookie('fromCity', fromCity, 7);
+    setCookie('toCity', toCity, 7);
+    setCookie('departDate', departDate, 7);
+    setCookie('returnDate', returnDate, 7);
+
+    // Формируем ключ для поиска цены
+    const key = `${fromCity}_${toCity}`;
+
+    // Получаем цену из объекта цен
+    const price = prices[key];
+
+    // Переадресация на новую страницу с выводом цены
+    if (price !== undefined) {
+        // Construct the query string with all parameters
+        const query = `?from=${encodeURIComponent(fromCity)}&to=${encodeURIComponent(toCity)}&departDate=${encodeURIComponent(departDate)}&returnDate=${encodeURIComponent(returnDate)}&price=${price}`;
+        window.location.href = `avia_sale2.html${query}`;
+    } else {
+        alert('К сожалению, билетов для данной комбинации городов нет.');
+    }
+}
+        // Привязка обработчика событий к форме
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('ticketForm');
+            form.addEventListener('submit', handleSubmit);
+
+            // Восстанавливаем значения полей из cookie
+            const fromCity = getCookie('fromCity');
+            const toCity = getCookie('toCity');
+            const departDate = getCookie('departDate');
+            const returnDate = getCookie('returnDate');
+
+            if (fromCity) document.getElementById('from').value = fromCity;
+            if (toCity) document.getElementById('to').value = toCity;
+            if (departDate) document.getElementById('departDate').value = departDate;
+            if (returnDate) document.getElementById('returnDate').value = returnDate;
+        });
+
+    </script>
+</head>
+
+<body>
+
+    <!-- Шапка (навигационное меню) -->
+    <nav class="navbar">
+        <img src="лого.png" alt="Логотип" />
+        <a href="avia_sale.html">Главная</a>
+        <a href="avia_sale_cities.html">Города</a>
+        <a href="help.html">Помощь</a>
+        <a href="avia_sale_airports.html">Аэропорты</a>
+    </nav>
+
+    <!-- Контейнер содержимого -->
+    <div class="content">
+        <div class="left-image">
+            <img src="church2.jpg" alt="Изображение слева" />
+        </div>
+        <div class="container">
+            <h2>Дешёвые билеты</h2>
+            <form id="ticketForm">
+                <!-- Поле "Откуда" -->
+                <div class="form-group">
+                    <label for="from">Откуда:</label>
+                    <input type="text" id="from" name="from" list="cities" required>
+                    <datalist id="cities">
+                        <option value="Москва">
+                        <option value="Санкт-Петербург">
+                        <option value="Новосибирск">
+                        <option value="Екатеринбург">
+                        <option value="Казань">
+                    </datalist>
+                </div>
+
+                <!-- Поле "Куда" -->
+                <div class="form-group">
+                    <label for="to">Куда:</label>
+                    <input type="text" id="to" name="to" list="cities" required>
+                </div>
+
+                <!-- Поле "Когда" -->
+                <div class="form-group">
+                    <label for="departDate">Когда:</label>
+                    <input type="date" id="departDate" name="departDate" required>
+                </div>
+
+                <!-- Поле "Обратно" -->
+                <div class="form-group">
+                    <label for="returnDate">Обратно:</label>
+                    <input type="date" id="returnDate" name="returnDate" required>
+                </div>
+
+                <!-- Кнопка поиска билета -->
+                <button type="submit" class="search-button">Найти билет</button>
+            </form>
+        </div>
+        <div class="right-image">
+            <img src="church.jpg" alt="Изображение справа" />
+        </div>
+    </div>
+    <!-- Нижний колонтитул -->
+    <footer>
+        <!-- Верхняя секция footer -->
+        <div class="footer-top">
+            <div class="footer-section">
+                <h3>Контактная информация</h3>
+                <p>Адрес: ул. Пример, д. 123, Москва, Россия</p>
+                <p>Телефон: +7 (123) 456-7890</p>
+                <p>Email: info@example.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Следите за нами</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <div class="footer-section">
+                <h3>Подписка</h3>
+                <form>
+                    <input type="email" placeholder="Ваш email">
+                    <button type="submit">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        <!-- Нижняя секция footer -->
+        <div class="footer-bottom">
+            <p>© 2024 АвиаТек. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

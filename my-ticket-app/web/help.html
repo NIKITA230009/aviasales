@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Дешёвые билеты</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato&display=swap">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            width: 100%;
+            background-color: #001f3f;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .navbar img {
+            width: 130px;
+            height: auto;
+            margin-right: 0;
+        }
+
+        .navbar a {
+            color: white;
+            margin: 0 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 46px;
+            margin-left: 400px;
+        }
+
+        .navbar a:hover {
+            color: #6C757D;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 100px;
+            padding-top: 80px;
+            padding-bottom: 250px;
+            margin-left: 50px;
+        }
+
+        .city-container {
+            width: 100%;
+            margin-bottom: 60px;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slideshow {
+            width: 500px;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid #d3d3d3;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .slideshow:hover {
+            transform: scale(1.1);
+            cursor: pointer;
+        }
+
+        .buy-tooltip {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .slideshow:hover .buy-tooltip {
+            display: block;
+        }
+
+        .slideshow img {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 2s ease-in-out;
+            opacity: 0;
+        }
+
+        .slideshow img.active {
+            opacity: 1;
+        }
+
+        .city-info {
+            width: 50%;
+            padding: 10px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            width: 80%;
+            margin: 20px 0;
+        }
+
+        .large-button {
+            padding: 20px 40px;
+            background-color: #6C757D;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .large-button:hover {
+            background-color: #5A6268;
+        }
+
+        .welcome-message {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .rules {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            text-align: left;
+            width: 80%;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            font-size: 16px;
+            background-color: #001f3f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+        }
+
+        .landmark-container {
+            width: 50%;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .landmark {
+            margin-bottom: 10px;
+        }
+
+        .landmark img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-section {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .footer-bottom {
+            margin-top: 10px;
+            border-top: 1px solid white;
+            padding-top: 10px;
+            text-align: center;
+        }
+
+        .footer-section {
+            margin-bottom: 10px;
+        }
+
+        .footer-copyright {
+            margin-top: 10px;
+            border-top: 1px солид white;
+            padding-top: 10px;
+        }
+    </style>
+
+    <script>
+        function fetchData() {
+            const displayDiv = document.getElementById('display');
+            const xhttp = new XMLHttpRequest();
+            xhttp.onload = function() {
+                displayDiv.innerHTML = this.responseText;
+                displayDiv.className = 'rules';
+            };
+            xhttp.open('GET', 'file.txt', true);
+            xhttp.send();
+        }
+
+        function fetchErrorData() {
+            const displayDiv = document.getElementById('display');
+            const xhttp = new XMLHttpRequest();
+            xhttp.onload = function() {
+                displayDiv.innerHTML = this.responseText;
+                displayDiv.className = 'rules';
+            };
+            xhttp.open('GET', 'file2.txt', true);
+            xhttp.send();
+        }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <img src="лого.png" alt="Логотип" />
+        <a href="avia_sale.html">Главная</a>
+        <a href="avia_sale_cities.html">Города</a>
+        <a href="help.html">Помощь</a>
+        <a href="avia_sale_airports.html">Аэропорты</a>
+    </nav>
+
+    <div class="content">
+        <div id="result" class="welcome-message">Приветствуем вас в разделе "Помощь"</div>
+        <div class="button-container">
+            <button class="large-button" onclick="fetchData()">Показать правила пользования сайтом</button>
+            <button class="large-button" onclick="fetchErrorData()">Ошибка при покупке билета</button>
+        </div>
+        <div id="display"></div>
+    </div>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-section">
+                <h3>Контактная информация</h3>
+                <p>Адрес: ул. Пример, д. 123, Москва, Россия</p>
+                <p>Телефон: +7 (123) 456-7890</p>
+                <p>Email: info@example.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Следите за нами</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <div class="footer-section">
+                <h3>Подписка</h3>
+                <form>
+                    <input type="email" placeholder="Ваш email">
+                    <button type="submit">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+        </div>
+    </footer>
+</body>
+</html>

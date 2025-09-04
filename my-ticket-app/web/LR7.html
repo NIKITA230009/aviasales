@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+      <style>
+        body {
+            zoom: 300%; /* Устанавливаем масштаб страницы на 300% */
+        }
+    </style>
+    <title>Авиабилеты</title>
+</head>
+<body>
+<h1>Билеты</h1>
+<p>
+    Посмотреть лучшие туры вы сможете на <a href="https://tours.tutu.ru/">сайте</a>
+    <br></br>
+    Посмотреть на Мадейру можно - <a href="photo.html">здесь</a>
+</p>
+<p><ul>
+    <li><a href="#" onclick="openDuplicateWindowAndScrollToSection('section3')">Раздел 1</a></li>
+    <li><a href="#" onclick="openDuplicateWindowAndScrollToSection('section4')">Раздел 2</a></li>
+    <li><a href="#section3">Раздел 3</a></li>
+    <li><a href="#section4">Раздел 4</a></li>
+</ul></p>
+<h2 id="section3">Раздел 3</h2>
+<p>Содержимое раздела 3</p>
+<img src="https://th.bing.com/th/id/R.e04869dbe14d622af9e231fd3190af2c?rik=ujjwHZHPPAlThA&riu=http%3a%2f%2fhdqwalls.com%2fdownload%2fairplane-fly-through-clouds-8k-n8-1920x1080.jpg&ehk=bWC04kTO2ngBvoz%2bPzZlS8erYxlQzq3ilykSSTsuS6k%3d&risl=&pid=ImgRaw&r=0" alt="Фотография раздела 1" style="width: 300px; height: auto;">
+
+<h2 id="section4">Раздел 4</h2>
+<p>Содержимое раздела 4</p>
+<img src="https://samolety.org/wp-content/gallery/il-96-300-aeroflot/ra-96011-aeroflot-russian-airlines-ilyushin-il-96_1.jpg" alt="Фотография раздела 2" style="width: 300px; height: auto;">
+
+<script>
+    // Функция для открытия нового окна с текущим URL и прокрутки к указанному разделу
+    function openDuplicateWindowAndScrollToSection(sectionId) {
+        var newWindow = window.open(window.location.href, '_blank');
+        newWindow.onload = function() {
+            var sectionElement = newWindow.document.getElementById(sectionId);
+            if (sectionElement) {
+                sectionElement.scrollIntoView();
+            }
+        };
+    }
+</script>
+
+</body>
+</html>
